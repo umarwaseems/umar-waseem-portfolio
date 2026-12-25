@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Umar Waseem | Video Editor</title>
+  <meta name="description" content="Umar Waseem, video editor and creative content producer. Commercial, product, UGC, social and motion graphics editing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000;
+      --fg: #fff;
+      --muted: #b8b8b8;
+      --line: rgba(255,255,255,.16);
+      --card: #0a0a0a;
+      --display: "Syne", system-ui, sans-serif;
+      --body: "Manrope", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      font-family: var(--body);
+      color: var(--fg);
+      background:
+        radial-gradient(circle at 78% 12%, rgba(255,255,255,.10), transparent 22rem),
+        radial-gradient(circle at 20% 55%, rgba(255,255,255,.05), transparent 28rem),
+        #000;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    ::selection { background: #fff; color: #000; }
+
+    #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    .progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; background: #fff; transform: scaleX(0); transform-origin: left; z-index: 60; }
+
+    header {
+      position: fixed; inset: 0 0 auto 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 82px; padding: 20px clamp(20px, 5vw, 72px);
+      border-bottom: 1px solid transparent;
+      transition: .4s;
+    }
+    header.scrolled { background: rgba(0,0,0,.72); backdrop-filter: blur(14px); border-color: var(--line); }
+    .logo { font-family: var(--display); font-weight: 700; font-size: .92rem; letter-spacing: .06em; display: flex; align-items: center; gap: 8px; }
+    .logo i { width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 16px #fff; }
+    nav { display: flex; gap: 32px; font-size: .86rem; }
+    nav a { opacity: .85; transition: .2s; }
+    nav a:hover { opacity: 1; }
+
+    main, footer { position: relative; z-index: 1; }
+    .hero, section, footer {
+      max-width: 1320px; margin: 0 auto;
+      padding-left: clamp(20px, 5vw, 72px); padding-right: clamp(20px, 5vw, 72px);
+    }
+    .hero {
+      min-height: 100svh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding-top: 120px; padding-bottom: 96px;
+    }
+    .name { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 5vw, 4.8rem); line-height: 1; letter-spacing: -.04em; margin-bottom: 24px; }
+    .role { display: flex; align-items: center; gap: 16px; font-weight: 600; margin-bottom: 32px; }
+    .role::before { content: ""; width: 40px; height: 1px; background: #fff; }
+    .headline { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2.4rem); line-height: 1.2; max-width: 22ch; margin-bottom: 24px; }
+    .intro { max-width: 46ch; color: #ddd; margin-bottom: 48px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 14px; align-self: flex-start;
+      border-radius: 999px; background: #fff; color: #000;
+      padding: 18px 28px; font-family: var(--display); font-weight: 700;
+      box-shadow: 0 14px 40px -14px rgba(255,255,255,.55);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 20px 50px -16px rgba(255,255,255,.65); }
+    .btn span { transition: transform .25s; }
+    .btn:hover span { transform: translate(3px,-3px); }
+
+    section { padding-top: clamp(80px, 11vw, 128px); padding-bottom: clamp(80px, 11vw, 128px); }
+    .eyebrow { display: flex; align-items: center; gap: 16px; font-size: .85rem; font-weight: 600; margin-bottom: 24px; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: #fff; }
+    h2 { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 4.4vw, 3.1rem); letter-spacing: -.025em; line-height: 1.08; max-width: 20ch; margin-bottom: 64px; }
+
+    .skills { list-style: none; border-top: 1px solid var(--line); }
+    .skill {
+      display: grid; grid-template-columns: 72px 1fr 32px; align-items: center;
+      padding: 24px 16px 24px 0; border-bottom: 1px solid var(--line);
+      transition: .35s;
+    }
+    .skill:hover { padding-left: 24px; background: linear-gradient(90deg,rgba(255,255,255,.08),transparent 65%); }
+    .skill .n { font-family: var(--display); color: #fff; }
+    .skill .t { font-weight: 500; }
+    .skill .go { justify-self: end; opacity: 0; transition: .25s; }
+    .skill:hover .go { opacity: 1; }
+
+    .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 24px; }
+    .tool {
+      min-height: 220px; padding: 32px 24px; border-radius: 20px;
+      background: linear-gradient(160deg,#141414,#080808);
+      border: 1px solid var(--line);
+      transition: .35s;
+    }
+    .tool:hover { transform: translateY(-6px); border-color: rgba(255,255,255,.5); box-shadow: 0 24px 50px -30px rgba(255,255,255,.5); }
+    .tag { display: inline-block; font-size: .72rem; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; margin-bottom: 32px; }
+    .primary .tag { background: #fff; color: #000; border-color: #fff; }
+    .tool h3 { font-family: var(--display); font-size: 1.2rem; margin-bottom: 8px; }
+    .tool p { color: #aaa; font-size: .88rem; }
+
+    .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: start; }
+    .summary h2 { margin-bottom: 0; }
+    .summary p { font-size: clamp(1.08rem,1.7vw,1.26rem); line-height: 1.8; font-weight: 500; }
+    .summary .big { font-family: var(--display); font-size: clamp(1.3rem,2.4vw,1.7rem); line-height: 1.35; margin-bottom: 24px; }
+
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .link {
+      display: flex; align-items: center; gap: 24px; padding: 24px 32px;
+      border: 1px solid var(--line); border-radius: 22px; background: var(--card);
+      transition: .35s;
+    }
+    .link:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.55); }
+    .ico { flex: none; width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: #fff; color: #000; }
+    .ico svg { width: 26px; height: 26px; }
+    .link small { display: block; color: #aaa; font-size: .8rem; }
+    .link strong { font-family: var(--display); font-size: 1.15rem; }
+    .link .go { margin-left: auto; }
+
+    footer { min-height: 90px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); font-size: .82rem; color: #aaa; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 960px) {
+      nav { display: none; }
+      .summary { grid-template-columns: 1fr; gap: 48px; }
+    }
+    @media (max-width: 620px) {
+      .contact-wrap { grid-template-columns: 1fr; }
+      .skill { grid-template-columns: 48px 1fr 24px; }
+      .link { padding: 20px; }
+      .link strong { font-size: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="progress" id="progress"></div>
+
+  <header id="top">
+    <a href="#" class="logo" aria-label="Umar Waseem, home"><i></i>UMAR WASEEM</a>
+    <nav aria-label="Sections">
+      <a href="#skills">Skills</a>
+      <a href="#software">Software</a>
+      <a href="#summary">Summary</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1 class="name">Umar Waseem</h1>
+      <p class="role">Video Editor | Creative Content Producer</p>
+      <p class="headline">Creative Editing. Visual Storytelling. Brand Impact.</p>
+      <p class="intro">I transform raw footage and creative ideas into engaging video content that holds attention, communicates the brand clearly, and fits the platform it lives on.</p>
+      <a class="btn" href="https://drive.google.com/drive/folders/1XxRfNjkAUnK9jIC4LUB1XO6LaLTyMeRu" target="_blank" rel="noopener">SHOW MY WORK <span>↗</span></a>
+    </div>
+
+    <section id="skills">
+      <p class="eyebrow reveal">Skills</p>
+      <h2 class="reveal">What I edit.</h2>
+      <ol class="skills">
+        <li class="skill"><span class="n">01</span><span class="t">Commercial &amp; Brand Advertisement Editing</span><span class="go">→</span></li>
+        <li class="skill"><span class="n">02</span><span class="t">Product Video Editing</span><span class="go">→</span></li>
+        <li class="skill"><span class="n">03</span><span class="t">UGC Advertisement Editing</span><span class="go">→</span></li>
+        <li class="skill"><span class="n">04</span><span class="t">Social Media Reels &amp; Short-form Content</span><span class="go">→</span></li>
+        <li class="skill"><span class="n">05</span><span class="t">Talking Head Video Editing</span><span class="go">→</span></li>
+        <li class="skill"><span class="n">06</span><span class="t">Motion Graphics</span><span class="go">→</span></li>
+        <li class="skill"><span class="n">07</span><span class="t">Fashion &amp; Clothing Brand Videos</span><span class="go">→</span></li>
+        <li class="skill"><span class="n">08</span><span class="t">Model Shoot Editing</span><span class="go">→</span></li>
+        <li class="skill"><span class="n">09</span><span class="t">Outdoor &amp; Event Video Editing</span><span class="go">→</span></li>
+        <li class="skill"><span class="n">10</span><span class="t">Engaging &amp; Meme-style Content</span><span class="go">→</span></li>
+        <li class="skill"><span class="n">11</span><span class="t">AI-assisted Video Production</span><span class="go">→</span></li>
+      </ol>
+    </section>
+
+    <section id="software">
+      <p class="eyebrow reveal">Software</p>
+      <h2 class="reveal">Tools I work with.</h2>
+      <div class="tools">
+        <article class="tool primary"><span class="tag">Primary</span><h3>Adobe Premiere Pro</h3><p>Primary editing software</p></article>
+        <article class="tool"><span class="tag">Currently learning</span><h3>Adobe After Effects</h3><p>Motion and visual effects</p></article>
+        <article class="tool"><span class="tag">Mobile editing</span><h3>CapCut</h3><p>Fast short-form editing</p></article>
+        <article class="tool"><span class="tag">AI video</span><h3>Kling AI</h3><p>AI-assisted video generation</p></article>
+        <article class="tool"><span class="tag">AI video</span><h3>Google Flow</h3><p>AI filmmaking workflow</p></article>
+        <article class="tool"><span class="tag">AI video</span><h3>Seedance 2.0</h3><p>AI video generation</p></article>
+        <article class="tool"><span class="tag">AI video</span><h3>Google Veo 3</h3><p>AI video generation</p></article>
+      </div>
+    </section>
+
+    <section id="summary">
+      <div class="summary">
+        <div>
+          <p class="eyebrow reveal">Summary</p>
+          <h2 class="reveal">What I can do for your brand.</h2>
+        </div>
+        <div class="reveal">
+          <p class="big">Versatile editing across formats, industries and audiences.</p>
+          <p>I have worked on creative video projects for corporate businesses and various local Pakistani brands, as well as local and international clients. My experience spans multiple industries and content styles, allowing me to adapt my editing approach to different brand identities and audiences.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <p class="eyebrow reveal">Contact</p>
+      <h2 class="reveal">Let's talk about your next video.</h2>
+      <div class="contact-wrap">
+        <a class="link" href="https://wa.me/923352258937" target="_blank" rel="noopener">
+          <span class="ico">WA</span>
+          <span><small>WhatsApp</small><strong>0335 2258937</strong></span>
+          <span class="go">↗</span>
+        </a>
+        <a class="link" href="https://www.instagram.com/umarwaseems/" target="_blank" rel="noopener">
+          <span class="ico">IG</span>
+          <span><small>Instagram</small><strong>@umarwaseems</strong></span>
+          <span class="go">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="yr"></span> Umar Waseem</span>
+    <span>Video editing and creative content</span>
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    const header = document.querySelector('header');
+    const progress = document.getElementById('progress');
+    function onScroll() {
+      header.classList.toggle('scrolled', scrollY > 40);
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.transform = `scaleX(${max ? scrollY / max : 0})`;
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: .16 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    function resizeStars() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = innerWidth * dpr;
+      canvas.height = innerHeight * dpr;
+      canvas.style.width = innerWidth + 'px';
+      canvas.style.height = innerHeight + 'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      stars = Array.from({length: Math.round(innerWidth * innerHeight / 11000)}, () => ({
+        x: Math.random() * innerWidth,
+        y: Math.random() * innerHeight,
+        r: Math.random() * 1.1 + .2,
+        a: Math.random() * .7 + .2
+      }));
+    }
+    function drawStars() {
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+      for (const s of stars) {
+        ctx.globalAlpha = s.a;
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    resizeStars();
+    drawStars();
+    addEventListener('resize', () => { resizeStars(); drawStars(); });
+  </script>
+</body>
+</html>
